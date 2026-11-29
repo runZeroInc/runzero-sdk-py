@@ -16,7 +16,12 @@ from requests.exceptions import ConnectTimeout as RequestsConnectTimeout
 from requests.exceptions import ContentDecodingError
 from requests.exceptions import HTTPError as RequestsHTTPError
 
-from runzero.types import RateLimitInformation
+from runzero.types import (
+    RateLimitInformation,
+    ScanOptions,
+    ScanTemplate,
+    ScanTemplateOptions,
+)
 
 from ._http.auth import OAuthToken, RegisteredAPIClient
 from ._http.io import Request, Response
@@ -175,7 +180,7 @@ class Client:
                 verify=self._validate_cert,
             )
             resp.raise_for_status()
-            self.__token = resp.json(object_hook=OAuthToken.parse_obj)
+            self.__token = OAuthToken.model_validate(resp.json())
         except (
             RequestsConnectTimeout,
             RequestsConnectionError,
@@ -288,7 +293,9 @@ class Client:
             token = self._get_auth_token(self._AuthScope.ORG)
         form_data = None
         if data:
-            form_data = data.json()
+            form_data = data.model_dump_json(
+                by_alias=isinstance(data, (ScanOptions, ScanTemplate, ScanTemplateOptions))
+            )
         resp = Request(
             url=f"{self.url}/{endpoint}",
             token=token,

@@ -47,7 +47,7 @@ class HostedZones:
         res = self._client.execute("GET", self._ENDPOINT, params=params)
         result: List[HostedZone] = []
         for hosted_zone in res.json_obj:
-            result.append(HostedZone.parse_obj(hosted_zone))
+            result.append(HostedZone.model_validate(hosted_zone))
         return result
 
     def get(
@@ -72,7 +72,7 @@ class HostedZones:
             res = self._client.execute("GET", f"{self._ENDPOINT}/{hosted_zone_id}", params=params)
             if not res:
                 return None
-            return HostedZone.parse_obj(res.json_obj)
+            return HostedZone.model_validate(res.json_obj)
         # name
         for hosted_zone in self.get_all(org_id):
             if hosted_zone.name == name:

@@ -43,7 +43,7 @@ class TasksAdmin:
         res = self._client.execute("GET", self._ENDPOINT, params=params)
         result: List[Task] = []
         for obj in res.json_obj:
-            task = Task.parse_obj(obj)
+            task = Task.model_validate(obj)
             result.append(task)
         return result
 
@@ -77,7 +77,7 @@ class TemplatesAdmin:
         res = self._client.execute("GET", f"{self._ENDPOINT}", params=params)
         result: List[ScanTemplate] = []
         for obj in res.json_obj:
-            template = ScanTemplate.parse_obj(obj)
+            template = ScanTemplate.model_validate(obj)
             result.append(template)
         return result
 
@@ -96,7 +96,7 @@ class TemplatesAdmin:
             raise ValueError("must provide scan_template_id or scan template name")
         if scan_template_id is not None:
             res = self._client.execute("GET", f"{self._ENDPOINT}/{scan_template_id}")
-            return ScanTemplate.parse_obj(res.json_obj)
+            return ScanTemplate.model_validate(res.json_obj)
 
         for scan_template in self.get_all():
             if scan_template.name == name:
@@ -113,7 +113,7 @@ class TemplatesAdmin:
         :raises: AuthError, ClientError, ServerError
         """
         res = self._client.execute("POST", f"{self._ENDPOINT}", data=scan_template_options)
-        return ScanTemplate.parse_obj(res.json_obj)
+        return ScanTemplate.model_validate(res.json_obj)
 
     def update(
         self,
@@ -132,7 +132,7 @@ class TemplatesAdmin:
         :raises: AuthError, ClientError, ServerError
         """
         res = self._client.execute("PUT", f"{self._ENDPOINT}", data=new_scan_template_values)
-        return ScanTemplate.parse_obj(res.json_obj)
+        return ScanTemplate.model_validate(res.json_obj)
 
     def delete(self, scan_template_id: uuid.UUID) -> None:
         """

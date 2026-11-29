@@ -41,7 +41,7 @@ class Tasks:
         res = self._client.execute("GET", self._ENDPOINT, params=params)
         result: List[Task] = []
         for obj in res.json_obj:
-            task = Task.parse_obj(obj)
+            task = Task.model_validate(obj)
             result.append(task)
         return result
 
@@ -61,7 +61,7 @@ class Tasks:
             raise ValueError("must provide either task_id or task name")
         if task_id is not None:
             res = self._client.execute("GET", f"{self._ENDPOINT}/{task_id}", params=params)
-            return Task.parse_obj(res.json_obj)
+            return Task.model_validate(res.json_obj)
         # name
         for task in self.get_all(org_id):
             if task.name == name:
@@ -80,7 +80,7 @@ class Tasks:
         """
         params = {"_oid": org_id}
         res = self._client.execute("GET", f"{self._ENDPOINT}/{task_id}", params=params)
-        task = Task.parse_obj(res.json_obj)
+        task = Task.model_validate(res.json_obj)
         if task is None:
             return None
         return task.status
@@ -98,7 +98,7 @@ class Tasks:
         """
         params = {"_oid": org_id}
         res = self._client.execute("PATCH", f"{self._ENDPOINT}/{task_id}", data=task_options, params=params)
-        return Task.parse_obj(res.json_obj)
+        return Task.model_validate(res.json_obj)
 
     def stop(self, org_id: uuid.UUID, task_id: uuid.UUID) -> Task:
         """
@@ -113,7 +113,7 @@ class Tasks:
         """
         params = {"_oid": org_id}
         res = self._client.execute("POST", f"{self._ENDPOINT}/{task_id}/stop", params=params)
-        return Task.parse_obj(res.json_obj)
+        return Task.model_validate(res.json_obj)
 
     def hide(self, org_id: uuid.UUID, task_id: uuid.UUID) -> Task:
         """
@@ -127,4 +127,4 @@ class Tasks:
         """
         params = {"_oid": org_id}
         res = self._client.execute("POST", f"{self._ENDPOINT}/{task_id}/hide", params=params)
-        return Task.parse_obj(res.json_obj)
+        return Task.model_validate(res.json_obj)

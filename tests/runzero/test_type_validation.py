@@ -81,8 +81,9 @@ def test_custom_attributes_value_length_limit():
     """
     This test ensures that the values in the `custom_attributes` have a length limit of 1024
     """
-    valid_attributes = {"valid-test": CustomAttribute("f" * 1024)}  # this tests backwards compat
-    with pytest.raises(ValidationError):
+    with pytest.warns(DeprecationWarning, match="CustomAttribute is deprecated"):
+        valid_attributes = {"valid-test": CustomAttribute("f" * 1024)}  # this tests backwards compat
+    with pytest.warns(DeprecationWarning, match="CustomAttribute is deprecated"), pytest.raises(ValidationError):
         # CustomAttributes should already enforce a max length of 1024
         CustomAttribute("f" * 1025)
 
@@ -152,7 +153,8 @@ def test_vuln_backwards_compat():
     This test ensures that vuln custom attributes accept the deprecated CustomAttribute type
     in case a user uses it by mistake.
     """
-    attr = {"foo": CustomAttribute("bar")}
+    with pytest.warns(DeprecationWarning, match="CustomAttribute is deprecated"):
+        attr = {"foo": CustomAttribute("bar")}
     vuln = Vulnerability(id="test", custom_attributes=attr)
     assert len(vuln.custom_attributes) == 1
 
@@ -331,7 +333,8 @@ def test_software_backwards_compat():
     This test ensures that vuln custom attributes accept the deprecated CustomAttribute type
     in case a user uses it by mistake.
     """
-    attr = {"foo": CustomAttribute("bar")}
+    with pytest.warns(DeprecationWarning, match="CustomAttribute is deprecated"):
+        attr = {"foo": CustomAttribute("bar")}
     sw = Software(id="test", custom_attributes=attr)
     assert len(sw.custom_attributes) == 1
 

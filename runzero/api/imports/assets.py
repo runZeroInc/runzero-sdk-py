@@ -105,14 +105,14 @@ class CustomAssets:
             ("importTask.tags", (None, tags_as_str)),
         )
         res = self._client.execute("POST", self._ENDPOINT.format(oid=org_id), files=multipart_form_data, multipart=True)
-        return Task.parse_obj(res.json_obj)
+        return Task.model_validate(res.json_obj)
 
 
 def _import_assets_into_gzip_jsonl(import_assets: Iterable[ImportAsset]) -> bytes:
     tmp = tempfile.TemporaryFile(mode="w+b")
     with gzip.GzipFile(fileobj=tmp, mode="wb") as gzw:
         for asset_obj in import_assets:
-            gzw.write(asset_obj.json(by_alias=True).encode("utf-8") + "\n".encode("utf-8"))
+            gzw.write(asset_obj.model_dump_json(by_alias=True).encode("utf-8") + "\n".encode("utf-8"))
     tmp.seek(0)
     return tmp.read()
 

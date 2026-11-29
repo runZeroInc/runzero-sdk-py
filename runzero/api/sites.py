@@ -43,7 +43,7 @@ class Sites:
         res = self._client.execute("GET", self._ENDPOINT, params=params)
         result: List[Site] = []
         for site in res.json_obj:
-            result.append(Site.parse_obj(site))
+            result.append(Site.model_validate(site))
         return result
 
     def get(self, org_id: uuid.UUID, name: Optional[str] = None, site_id: Optional[uuid.UUID] = None) -> Optional[Site]:
@@ -70,7 +70,7 @@ class Sites:
             if data_obj:
                 site_obj = data_obj
 
-            return Site.parse_obj(site_obj)
+            return Site.model_validate(site_obj)
         # name
         for site in self.get_all(org_id):
             if site.name == name:
@@ -92,7 +92,7 @@ class Sites:
         site_data = res.json_obj.get("data", "")
         if site_data:
             return self.get(org_id=org_id, name=site_options.name)
-        return Site.parse_obj(res.json_obj)
+        return Site.model_validate(res.json_obj)
 
     def update(self, org_id: uuid.UUID, site_id: uuid.UUID, site_options: SiteOptions) -> Optional[Site]:
         """
@@ -110,7 +110,7 @@ class Sites:
         site_data = res.json_obj.get("data", "")
         if site_data:
             return self.get(org_id=org_id, name=site_options.name)
-        return Site.parse_obj(res.json_obj)
+        return Site.model_validate(res.json_obj)
 
     def delete(self, org_id: uuid.UUID, site_id: uuid.UUID) -> None:
         """
