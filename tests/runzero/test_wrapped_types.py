@@ -14,7 +14,8 @@ from runzero.types import (
 
 def test_wrapped_custom_attribute():
     # testing backwards compat
-    attr = CustomAttribute("foo")
+    with pytest.warns(DeprecationWarning, match="CustomAttribute is deprecated"):
+        attr = CustomAttribute("foo")
     asset = ImportAsset(id="foo", custom_attributes={"some_attr": attr})
     assert len(asset.custom_attributes) == 1
 
@@ -26,7 +27,7 @@ def test_wrapped_custom_attribute():
 def test_wrapped_custom_attribute_invalid():
     # this string will be too long for the limit of the underlying type
     invalid = "foo" * 1000
-    with pytest.raises(ValidationError):
+    with pytest.warns(DeprecationWarning, match="CustomAttribute is deprecated"), pytest.raises(ValidationError):
         CustomAttribute(invalid)
 
 

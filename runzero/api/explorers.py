@@ -47,7 +47,7 @@ class Explorers:
         res = self._client.execute("GET", self._ENDPOINT, params=params)
         result: List[Explorer] = []
         for explorer in res.json_obj:
-            result.append(Explorer.parse_obj(explorer))
+            result.append(Explorer.model_validate(explorer))
         return result
 
     def get(
@@ -72,7 +72,7 @@ class Explorers:
             res = self._client.execute("GET", f"{self._ENDPOINT}/{explorer_id}", params=params)
             if not res:
                 return None
-            return Explorer.parse_obj(res.json_obj)
+            return Explorer.model_validate(res.json_obj)
         for explorer in self.get_all(org_id):
             if explorer.name == name:
                 return explorer
@@ -127,4 +127,4 @@ class Explorers:
             params=params,
             data=ExplorerSiteID(site_id=site_id),
         )
-        return Explorer.parse_obj(res.json_obj)
+        return Explorer.model_validate(res.json_obj)

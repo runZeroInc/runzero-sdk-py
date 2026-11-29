@@ -430,7 +430,7 @@ class CustomIntegrationsAdmin:
 
 
 def _resp_to_source(json_obj: Any) -> CustomIntegration:
-    source = CustomIntegration.parse_obj(json_obj)
+    source = CustomIntegration.model_validate(json_obj)
     if source.icon is not None:
         source.icon = base64.b64decode(source.icon)
     return source
