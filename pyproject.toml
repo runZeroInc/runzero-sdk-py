@@ -40,7 +40,7 @@ pydantic = ">=2.0.0"
 requests = "^2.32.3"
 # no standard mechanism to pin transitive deps
 # https://github.com/python-poetry/poetry/issues/4991
-certifi = ">=2024.2.2"
+certifi = ">=2026.10.18"
 [tool.poetry.group.dev.dependencies]
 black = ">=23.7,<25.0"
 mypy = "^1.5.1"
