@@ -37,7 +37,7 @@ optional = true
 [tool.poetry.dependencies]
 python = "^3.10"
 pydantic = ">=2.0.0"
-requests = "^2.32.3"
+requests = "^2.33.0"
 # no standard mechanism to pin transitive deps
 # https://github.com/python-poetry/poetry/issues/4991
 certifi = ">=2024.2.2"
